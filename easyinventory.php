@@ -45,11 +45,13 @@ final class Easyinventory{
     public function init_plugin(){
         do_action('easyinventory_before_start');
         $this->dispatch_hook();
-        do_action('easyinventory_after_start');
+        do_action('easyinventory_init');
     }
 
     public function dispatch_hook(){
-
+        if(is_admin()){
+            Easyinventory\Admin::init();
+        }
     }
 
     public function loade_dependency(){
