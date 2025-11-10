@@ -22,6 +22,25 @@ class Menu{
     }
 
     public function load_main_template(){
-        echo '<div class="easyinventory">Comming Soon!</div>';
+
+        if(isset($_GET['page'])){
+            $page = sanitize_text_field($_GET['page']);
+
+            switch($page){
+                case 'easyinventory':
+                    echo '<div class="easyinventory">Dashboard</div>';
+                    break;
+                case 'easyinventory-taxonomy':
+                    echo '<div class="easyinventory">Taxonomy Page</div>';
+                    break;
+                case 'easyinventory-pos': 
+                    echo '<div class="easyinventory">Plugin POS</div>';
+                    break;
+                case 'easyinventory-product':
+                    echo '<div class="easyinventory">Product Page</div>';
+                    break;
+            }
+        }
+
     }
 }
